@@ -1,0 +1,841 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
+
+:root {
+    --crimson: #e50914;
+    --gold: #ffd700;
+    --ink: #0d0d1a;
+    --velvet: #141226;
+    --glass: rgba(255,255,255,.055);
+    --line: rgba(255,255,255,.14);
+}
+
+
+/* ============================= */
+/* CINEMATIC HOME */
+/* ============================= */
+
+.cinematic-home {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    padding-bottom: 76px;
+    perspective: 1200px;
+    background: radial-gradient(
+        circle at 50% 20%,
+        #1a102f 0%,
+        #09090e 100%
+    );
+    color: #fff;
+}
+
+.poster-wall {
+    position: fixed;
+    inset: -6%;
+    z-index: -2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+    filter: saturate(1.1) brightness(.7) contrast(1.15);
+    transform-style: preserve-3d;
+    transition: transform .12s ease-out;
+    pointer-events: none;
+}
+
+.poster {
+    min-height: 42vh;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 10px 28px rgba(0,0,0,.5);
+    transition:
+        transform .4s ease,
+        filter .4s ease,
+        box-shadow .4s ease;
+    pointer-events: auto;
+}
+
+.poster:hover {
+    transform: scale(1.08) translateZ(40px);
+    filter: brightness(1.3) contrast(1.2);
+    box-shadow: 0 15px 35px rgba(229,9,20,.5);
+    z-index: 5;
+}
+
+.cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(6,7,17,.86),
+            rgba(16,8,31,.36) 48%,
+            rgba(229,9,20,.12)
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            transparent 8%,
+            rgba(4,4,12,.63) 78%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(8,6,20,.58),
+            transparent 30%,
+            rgba(6,5,15,.88)
+        );
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.cinematic-home::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .6;
+
+    background:
+        linear-gradient(
+            122deg,
+            transparent 44%,
+            rgba(255,215,0,.02) 47%,
+            rgba(255,241,185,.3) 50%,
+            rgba(229,9,20,.09) 53%,
+            transparent 56%
+        );
+
+    transform: rotate(9deg);
+    animation: projectorBeam 13s linear infinite;
+}
+
+@keyframes projectorBeam {
+    from {
+        translate: -35% -20%;
+    }
+
+    to {
+        translate: 35% 22%;
+    }
+}
+
+
+/* ============================= */
+/* GLASS COMPONENTS */
+/* ============================= */
+
+.navbar,
+.event-card,
+.booking-container,
+.booking-summary {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 32px rgba(0,0,0,.37);
+}
+
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1180px;
+    margin: 18px auto;
+    padding: 14px 22px;
+
+    border-radius: 18px;
+}
+
+.brand {
+    color: white;
+    font: 800 1.25rem Montserrat, sans-serif;
+    letter-spacing: -.04em;
+}
+
+.brand span {
+    color: var(--crimson);
+    text-shadow: 0 0 18px var(--crimson);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 24px;
+
+    color: #e9e5f2;
+
+    font: 600 .78rem Montserrat, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.navbar nav a:hover {
+    color: var(--gold);
+}
+
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+
+.hero,
+.events-section,
+.premiere-marquee {
+    position: relative;
+    z-index: 10;
+}
+
+.hero {
+    max-width: 1180px;
+    margin: 94px auto 68px;
+    padding: 0 34px;
+}
+
+.eyebrow,
+.event-meta {
+    color: var(--gold);
+    font: .7rem "DM Mono", monospace;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 680px;
+    margin: 13px 0 18px;
+
+    font:
+        800 clamp(3.4rem, 8vw, 7.4rem)/.88
+        "Playfair Display",
+        serif;
+
+    letter-spacing: -.065em;
+    text-shadow: 0 7px 34px rgba(0,0,0,.45);
+}
+
+.hero h1 em {
+    color: #ffde5a;
+}
+
+.hero-copy {
+    max-width: 490px;
+    color: #e0dce8;
+    line-height: 1.7;
+    font-size: 1.02rem;
+}
+
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 20px;
+
+    font: 800 .72rem Montserrat, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    margin-top: 27px;
+    background: var(--crimson);
+    color: white;
+
+    box-shadow: 0 0 24px rgba(229,9,20,.45);
+}
+
+.button-primary:hover {
+    box-shadow: 0 8px 32px rgba(229,9,20,.62);
+}
+
+.button span {
+    font-size: 1.1rem;
+}
+
+
+/* ============================= */
+/* PREMIERE MARQUEE */
+/* ============================= */
+
+.premiere-marquee {
+    display: flex;
+    gap: 38px;
+    overflow: hidden;
+
+    padding: 13px 0;
+
+    border-top: 1px solid rgba(255,215,0,.48);
+    border-bottom: 1px solid rgba(255,215,0,.48);
+
+    background: rgba(229,9,20,.88);
+    color: #fff5c6;
+
+    font: 800 .7rem "DM Mono", monospace;
+    letter-spacing: .15em;
+    white-space: nowrap;
+}
+
+.premiere-marquee span {
+    animation: marquee 14s linear infinite;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-150%);
+    }
+}
+
+
+/* ============================= */
+/* EVENTS */
+/* ============================= */
+
+.events-section {
+    max-width: 1180px;
+    margin: 72px auto 0;
+    padding: 0 34px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin-top: 7px;
+
+    font:
+        800 clamp(2.1rem,4vw,3.8rem)/.95
+        "Playfair Display",
+        serif;
+
+    letter-spacing: -.05em;
+}
+
+.event-count {
+    color: #d1cada;
+    font: .72rem "DM Mono", monospace;
+    white-space: nowrap;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 18px;
+}
+
+.event-card {
+    overflow: hidden;
+    border-radius: 15px;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.event-card:hover {
+    transform:
+        perspective(800px)
+        rotateX(3deg)
+        translateY(-9px);
+
+    border-color: rgba(255,215,0,.58);
+
+    box-shadow:
+        0 20px 42px rgba(0,0,0,.45),
+        0 0 24px rgba(229,9,20,.22);
+}
+
+.event-poster {
+    position: relative;
+    height: 260px;
+    background: center/cover no-repeat;
+}
+
+.event-poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 48%,
+            rgba(9,8,20,.82)
+        );
+}
+
+.ticket-stub {
+    position: absolute;
+    z-index: 1;
+
+    top: 16px;
+    left: 15px;
+
+    padding: 7px 9px;
+
+    border-left: 3px solid var(--gold);
+
+    background: rgba(13,13,26,.79);
+    color: #fff4b6;
+
+    font: .62rem "DM Mono", monospace;
+    letter-spacing: .12em;
+
+    box-shadow:
+        0 0 18px rgba(255,215,0,.22);
+}
+
+.event-content {
+    padding: 0 17px 18px;
+}
+
+.event-content h3 {
+    margin: 8px 0 10px;
+    font: 700 1.22rem Montserrat, sans-serif;
+}
+
+.event-date {
+    min-height: 38px;
+    color: #c8c2d4;
+    font-size: .84rem;
+}
+
+.button-ticket {
+    width: 100%;
+    margin-top: 15px;
+
+    background: rgba(255,255,255,.1);
+    color: #fff;
+
+    border: 1px solid rgba(255,215,0,.34);
+}
+
+.button-ticket:hover {
+    background: var(--gold);
+    color: #17121d;
+
+    box-shadow:
+        0 0 20px rgba(255,215,0,.32);
+}
+
+.status-message {
+    padding: 36px;
+
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+
+    color: #e1dceb;
+    text-align: center;
+}
+
+.error {
+    color: #ff9ca1;
+}
+
+
+/* ============================= */
+/* BOOKING SCREENS */
+/* ============================= */
+
+.booking-page,
+.seat-selection {
+    min-height: 100vh;
+    padding: 72px 22px;
+
+    color: #fff;
+
+    background:
+        radial-gradient(
+            circle at 30% 0%,
+            #251437,
+            #0d0d1a 54%,
+            #080811
+        );
+}
+
+.booking-container,
+.booking-summary {
+    max-width: 720px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.booking-container h1,
+.seat-selection h1 {
+    margin-bottom: 23px;
+
+    font:
+        800 clamp(2rem,5vw,3.5rem)/1
+        "Playfair Display",
+        serif;
+}
+
+.booking-details {
+    margin: 20px 0;
+    padding: 18px;
+
+    border-left: 2px solid var(--gold);
+
+    background: rgba(255,255,255,.045);
+
+    line-height: 1.8;
+}
+
+.booking-container button,
+.booking-summary button {
+    margin: 8px 8px 0 0;
+
+    padding: 11px 15px;
+
+    border: 1px solid rgba(255,215,0,.45);
+    border-radius: 7px;
+
+    background: rgba(255,255,255,.09);
+    color: white;
+
+    font-weight: 700;
+}
+
+.booking-container button:hover,
+.booking-summary button:hover {
+    background: var(--gold);
+    color: #17121d;
+}
+
+
+/* ============================= */
+/* SEAT SELECTION */
+/* ============================= */
+
+.seat-selection {
+    text-align: center;
+}
+
+
+/*
+    EXACTLY 10 SEATS PER ROW
+
+    A1  A2  A3  A4  A5  A6  A7  A8  A9  A10
+    B1  B2  B3  B4  B5  B6  B7  B8  B9  B10
+    C1  C2  C3  C4  C5  C6  C7  C8  C9  C10
+    ...
+    J1  J2  J3  J4  J5  J6  J7  J8  J9  J10
+*/
+
+.seat-grid {
+    display: grid;
+
+    /* EXACTLY 10 COLUMNS */
+    grid-template-columns: repeat(10, 48px);
+
+    /* Horizontal spacing */
+    column-gap: 12px;
+
+    /* Vertical spacing */
+    row-gap: 12px;
+
+    /* Center complete seat layout */
+    justify-content: center;
+    align-items: center;
+
+    /* Keep width based on the seats */
+    width: max-content;
+    max-width: 100%;
+
+    margin: 34px auto;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================= */
+/* SEAT BUTTON */
+/* ============================= */
+
+.seat {
+    width: 48px;
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid rgba(255,215,0,.45);
+    border-radius: 8px;
+
+    /*
+        ORIGINAL CINEMATIC GLASS COLOR
+    */
+    background: rgba(255,255,255,.09);
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* ============================= */
+/* AVAILABLE / CAN BOOK */
+/* ============================= */
+
+/*
+    Restored to the original glass style.
+*/
+
+.seat.available {
+    background: rgba(255,255,255,.09);
+    color: white;
+    border: 1px solid rgba(255,215,0,.45);
+}
+
+.seat.available:hover {
+    background: var(--gold);
+    color: #17121d;
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 18px rgba(255,215,0,.35);
+}
+
+
+/* ============================= */
+/* SELECTED */
+/* ============================= */
+
+.seat.selected {
+    background: #3b82f6;
+    color: white;
+
+    transform: scale(1.08);
+
+    border: 1px solid #60a5fa;
+
+    box-shadow:
+        0 0 18px rgba(59,130,246,.6);
+}
+
+
+/* ============================= */
+/* BOOKED / OCCUPIED */
+/* ============================= */
+
+.seat.booked {
+    background: #ef4444;
+    color: white;
+
+    cursor: not-allowed;
+
+    opacity: .65;
+
+    text-decoration: line-through;
+
+    border: 1px solid #f87171;
+}
+
+
+/* No hover on occupied seats */
+
+.seat.booked:hover {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+
+
+/* ============================= */
+/* SEAT LEGEND */
+/* ============================= */
+
+.seat-legend {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin: 25px 0;
+
+    flex-wrap: wrap;
+}
+
+.seat-legend div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+}
+
+.legend-seat {
+    width: 18px;
+    height: 18px;
+
+    border-radius: 5px;
+
+    display: inline-block;
+}
+
+
+/* Available legend */
+
+.legend-seat.available {
+    background: rgba(255,255,255,.09);
+
+    border: 1px solid rgba(255,215,0,.45);
+}
+
+
+/* Selected legend */
+
+.legend-seat.selected {
+    background: #3b82f6;
+}
+
+
+/* Occupied legend */
+
+.legend-seat.booked {
+    background: #ef4444;
+}
+
+
+/* ============================= */
+/* BOOKING SUMMARY */
+/* ============================= */
+
+.booking-summary {
+    text-align: left;
+}
+
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        margin: 10px 13px;
+        padding: 13px 15px;
+    }
+
+    .navbar nav {
+        gap: 13px;
+        font-size: .62rem;
+    }
+
+    .hero {
+        margin: 72px auto 52px;
+        padding: 0 22px;
+    }
+
+    .events-section {
+        padding: 0 18px;
+    }
+
+    .poster-wall {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .poster {
+        min-height: 32vh;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .premiere-marquee {
+        gap: 25px;
+    }
+
+    .event-poster {
+        height: 230px;
+    }
+
+
+    /*
+        MOBILE SEAT LAYOUT
+
+        Still exactly 10 seats per row.
+    */
+
+    .seat-grid {
+        grid-template-columns: repeat(10, 30px);
+
+        column-gap: 4px;
+        row-gap: 8px;
+    }
+
+    .seat {
+        width: 30px;
+        height: 32px;
+
+        font-size: 11px;
+
+        border-radius: 6px;
+    }
+}
+
+
+/* ============================= */
+/* REDUCED MOTION */
+/* ============================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
